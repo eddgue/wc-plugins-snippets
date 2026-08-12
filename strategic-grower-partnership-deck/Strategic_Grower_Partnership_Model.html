@@ -1,0 +1,355 @@
+<title>Strategic Grower Partnership Model</title>
+<style>
+:root{
+  --forest:#1C3B2E; --forest-deep:#132A20; --moss:#6E8B5A; --moss-lt:#AFC79A;
+  --amber:#CE8A2E; --amber-dk:#A96F1E; --amber-tint:#FBF1DE;
+  --ink:#20291F; --slate:#63705F; --line:#E4E8E1; --panel:#F1F5EE; --white:#fff;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#3a4a3f;font-family:var(--sans);color:var(--ink);padding:3.2vw 0;}
+.deck{display:flex;flex-direction:column;align-items:center;gap:3vw;}
+.slide{
+  position:relative;width:min(94vw,1180px);aspect-ratio:16/9;background:var(--white);
+  border-radius:1.1cqw;overflow:hidden;box-shadow:0 1.4cqw 4cqw rgba(0,0,0,.30);
+  container-type:inline-size;padding:4.4cqw 4.6cqw 3.4cqw;
+  display:flex;flex-direction:column;
+}
+.slide:not(.dark){justify-content:center;}
+.slide.dark{background:var(--forest);color:var(--white);}
+/* header */
+.eyebrow{font-size:1.15cqw;font-weight:700;letter-spacing:.28cqw;color:var(--amber-dk);}
+.title{font-family:var(--serif);font-weight:700;font-size:3.25cqw;color:var(--forest);margin-top:.5cqw;line-height:1.06;}
+.statement{font-family:var(--serif);font-size:2.05cqw;line-height:1.28;margin-top:1.6cqw;color:var(--ink);}
+.statement.sm2{font-family:var(--sans);font-size:1.5cqw;line-height:1.35;}
+.fg{color:var(--forest);} .am{color:var(--amber-dk);} .moss{color:var(--moss);font-weight:700;}
+/* badges + icons */
+.badge{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;
+  width:3.5cqw;height:3.5cqw;box-shadow:0 .5cqw 1.2cqw rgba(28,59,46,.22);}
+.badge.forest{background:var(--forest);} .badge.amber{background:var(--amber);} .badge.moss{background:var(--moss);}
+.badge.sm{width:2.6cqw;height:2.6cqw;}
+.badge .ic{width:52%;height:52%;color:#fff;display:inline-flex;}
+.badge.sm .ic{width:52%;height:52%;}
+.ic{display:inline-flex;} .ic svg{width:100%;height:100%;fill:currentColor;}
+/* cards */
+.card{background:var(--panel);border-radius:1.05cqw;padding:1.7cqw 1.8cqw;box-shadow:0 .9cqw 2.2cqw rgba(28,59,46,.10);}
+.card.forest{background:var(--forest);color:var(--white);}
+.card .ph{display:flex;align-items:center;gap:1cqw;}
+.card .ph.big{gap:1.1cqw;}
+.card h3{font-size:1.55cqw;color:var(--forest);font-weight:700;line-height:1.1;}
+.card.forest h3,.card h3.light{color:var(--white);}
+.card h3.serif{font-family:var(--serif);font-size:2.15cqw;}
+.card p{font-size:1.32cqw;line-height:1.32;margin-top:.9cqw;color:var(--ink);}
+.card.forest p,.card p.lighttxt{color:#EAF0E6;}
+/* slide 2 pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1cqw;margin-top:2cqw;}
+.pill-card .ph h3{font-family:var(--sans);}
+.pill-card p{margin-top:.8cqw;}
+.note{border-radius:1.05cqw;padding:1.3cqw 1.6cqw;font-size:1.32cqw;line-height:1.3;}
+.amber-note{background:var(--amber-tint);}
+.note.amber-note{margin-top:1.5cqw;}
+.note.wide{display:flex;align-items:center;gap:1.3cqw;}
+.note .sub{font-size:1.18cqw;color:var(--ink);} .note b.fg{font-size:1.42cqw;}
+/* slide 3 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.1cqw;margin-top:1.7cqw;}
+.tag{font-size:1.1cqw;font-weight:700;letter-spacing:.18cqw;color:var(--slate);}
+.tag.am{color:var(--amber);}
+.card .ch{font-family:var(--serif);font-size:1.85cqw;color:var(--forest);margin-top:.4cqw;}
+.card .ch.light{color:#fff;}
+/* slide 4 equation */
+.equation{display:flex;align-items:stretch;gap:.8cqw;margin-top:1.8cqw;}
+.eq-term{font-family:var(--serif);font-weight:700;font-size:2.15cqw;display:flex;align-items:center;padding-right:.3cqw;}
+.eq-op{font-family:var(--serif);font-weight:700;font-size:2.6cqw;color:var(--slate);display:flex;align-items:center;}
+.eq-op.am{color:var(--amber);}
+.eq-chip{flex:1;border-radius:1.1cqw;color:#fff;font-weight:700;font-size:1.7cqw;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.4cqw 1cqw;box-shadow:0 .9cqw 2.2cqw rgba(28,59,46,.14);}
+.moss-chip{background:var(--moss);} .amber-chip{background:var(--amber);}
+.archi{margin-top:1.9cqw;}
+ul.tick{margin-top:1cqw;list-style:none;display:flex;flex-direction:column;gap:.7cqw;}
+ul.tick li{position:relative;padding-left:1.7cqw;font-size:1.28cqw;line-height:1.28;color:var(--ink);}
+ul.tick li:before{content:"›";position:absolute;left:0;top:-.05cqw;font-weight:700;font-size:1.5cqw;}
+.moss-tick li:before{color:var(--moss);} .amber-tick li:before{color:var(--amber);}
+.moss-tick.check li:before{content:"✓";} .amber-tick.ring li:before{content:"○";font-size:1.2cqw;top:.06cqw;}
+.baseline{margin-top:1.5cqw;font-size:1.28cqw;color:var(--slate);}
+/* slide 5 + 9 grids */
+.mech{display:grid;grid-template-columns:1fr 1fr;gap:1cqw;margin-top:1.7cqw;}
+.mech-card .ph h3{font-size:1.62cqw;}
+.evgrid{margin-top:1.3cqw;}
+.ev-card .evhead{display:flex;align-items:center;gap:1cqw;}
+.ev-card h3.serif{font-size:1.95cqw;}
+.evstat{font-size:1.24cqw;font-weight:700;color:var(--amber-dk);margin-top:.15cqw;}
+.ev-card p{margin-top:.7cqw;font-size:1.22cqw;}
+/* slide 6 value lists */
+.value .ph.big h3{margin-left:.1cqw;}
+ul.diam{list-style:none;margin-top:1.2cqw;display:flex;flex-direction:column;gap:.85cqw;}
+ul.diam li{position:relative;padding-left:1.7cqw;font-size:1.42cqw;color:var(--ink);}
+ul.diam li:before{content:"◆";position:absolute;left:0;color:var(--amber);font-size:1.1cqw;top:.18cqw;}
+ul.light-diam li{color:#EAF0E6;}
+/* slide 7 chain */
+.chain{display:flex;align-items:stretch;gap:.4cqw;margin-top:1.9cqw;}
+.step{flex:1;border-radius:1cqw;color:#fff;font-weight:700;font-size:1.28cqw;display:flex;align-items:center;justify-content:center;text-align:center;padding:1.1cqw .7cqw;line-height:1.12;min-height:5.2cqw;box-shadow:0 .8cqw 2cqw rgba(28,59,46,.16);}
+.step.moss{background:var(--moss);} .step.amber{background:var(--amber);} .step.forest{background:var(--forest);}
+.arrow{display:flex;align-items:center;font-size:2.4cqw;font-weight:700;color:var(--amber);}
+.devtext{margin-top:1.5cqw;font-size:1.45cqw;line-height:1.36;color:var(--ink);}
+.dev{margin-top:1.4cqw;}
+.amber-block{background:var(--amber-tint);}
+.dev .amber-block{display:flex;flex-direction:column;justify-content:center;}
+.principle{font-family:var(--serif);font-style:italic;font-weight:700;font-size:2.2cqw;color:var(--forest);line-height:1.05;margin-top:.7cqw;}
+/* slide 8 conv */
+.convhead{display:flex;margin-top:1.7cqw;font-size:1.1cqw;font-weight:700;letter-spacing:.2cqw;}
+.convhead .lh{width:42%;color:var(--slate);} .convhead .rh{color:var(--amber-dk);}
+.conv{display:flex;flex-direction:column;gap:.75cqw;margin-top:.7cqw;}
+.convrow{display:flex;align-items:center;gap:1cqw;}
+.lbox{width:42%;background:var(--panel);border-radius:.8cqw;padding:.95cqw 1.1cqw;font-size:1.28cqw;color:var(--slate);}
+.carrow{color:var(--amber);font-weight:700;font-size:1.7cqw;}
+.rbox{flex:1;background:var(--forest);border-radius:.8cqw;padding:.95cqw 1.1cqw;font-size:1.28cqw;font-weight:700;color:#fff;box-shadow:0 .6cqw 1.6cqw rgba(28,59,46,.14);}
+/* slide 10 */
+.proven{margin-top:1.7cqw;}
+.takeaway{margin-top:1.5cqw;background:var(--forest);color:#fff;border-radius:1cqw;padding:1.15cqw 1.5cqw;font-size:1.35cqw;}
+.takeaway .am{color:var(--amber);}
+/* slide 11 governance */
+.govgrid{display:grid;grid-template-columns:1fr 1fr;gap:.75cqw;margin-top:1.5cqw;}
+.gov-card{display:flex;gap:1cqw;align-items:flex-start;padding:1.05cqw 1.3cqw;}
+.gov-card .num{flex:none;width:2.5cqw;height:2.5cqw;border-radius:50%;background:var(--forest);color:#fff;font-weight:700;font-size:1.35cqw;display:flex;align-items:center;justify-content:center;}
+.gov-card h3{font-size:1.4cqw;} .gov-card p{margin-top:.25cqw;font-size:1.12cqw;color:var(--slate);line-height:1.22;}
+.govnote{margin-top:1.2cqw;font-size:1.22cqw;color:var(--slate);}
+/* slide 12 pilot */
+.pilotwrap{display:grid;grid-template-columns:1.55fr 1fr;gap:1.4cqw;margin-top:1.6cqw;}
+.phases{display:flex;flex-direction:column;gap:.55cqw;}
+.phase{display:flex;align-items:center;gap:.9cqw;}
+.phase .num{flex:none;width:2.5cqw;height:2.5cqw;border-radius:50%;background:var(--forest);color:#fff;font-weight:700;font-size:1.4cqw;display:flex;align-items:center;justify-content:center;}
+.phase .num.amber-num{background:var(--amber);}
+.pname{font-weight:700;font-size:1.5cqw;color:var(--forest);width:15cqw;}
+.parrow{color:var(--amber);font-weight:700;font-size:1.5cqw;}
+.pout{font-size:1.25cqw;color:var(--slate);}
+.startnote{margin-top:.7cqw;font-size:1.24cqw;color:var(--slate);}
+.measures .sq{list-style:none;margin-top:1cqw;display:flex;flex-direction:column;gap:.7cqw;}
+.measures .sq li{position:relative;padding-left:1.6cqw;font-size:1.26cqw;color:#EAF0E6;line-height:1.22;}
+.measures .sq li:before{content:"▪";position:absolute;left:0;color:var(--amber);}
+/* dark motif */
+.m{position:absolute;border-radius:50%;pointer-events:none;}
+.m1{width:33cqw;height:33cqw;right:-4cqw;bottom:-8cqw;background:var(--moss);opacity:.18;}
+.m2{width:22cqw;height:22cqw;right:3cqw;bottom:6cqw;background:var(--amber);opacity:.20;}
+.m3{width:13cqw;height:13cqw;right:16cqw;bottom:-2cqw;background:#fff;opacity:.10;}
+.m4{width:24cqw;height:24cqw;left:-9cqw;top:-9cqw;background:var(--moss);opacity:.14;}
+/* title slide */
+.brandrow{display:flex;align-items:center;gap:1cqw;position:relative;z-index:2;}
+.brandtxt{font-size:1.15cqw;font-weight:700;letter-spacing:.18cqw;color:var(--moss-lt);}
+.titlewrap{position:relative;z-index:2;margin-top:9.5cqw;}
+.kicker{font-size:1.35cqw;font-weight:700;letter-spacing:.28cqw;color:var(--amber);}
+.hero{font-family:var(--serif);font-weight:700;font-size:5.6cqw;color:#fff;line-height:1.0;margin-top:.7cqw;}
+.lede{font-size:1.85cqw;color:#E7EDE3;line-height:1.28;margin-top:1.7cqw;max-width:74%;}
+.pill{display:inline-block;margin-top:2.3cqw;background:var(--forest-deep);border:.12cqw solid var(--moss);border-radius:2cqw;padding:.75cqw 1.5cqw;font-size:1.3cqw;}
+.pill .muted2{color:var(--moss-lt);}
+/* closing */
+.closing .closewrap{position:relative;z-index:2;margin-top:5.2cqw;}
+.question{font-family:var(--serif);font-size:3.05cqw;line-height:1.14;color:#fff;max-width:88%;}
+.question .am{color:var(--amber);}
+.chips{display:flex;flex-wrap:wrap;gap:.8cqw;margin-top:2.6cqw;}
+.chip{background:var(--forest-deep);border:.12cqw solid var(--moss);border-radius:2cqw;padding:.7cqw 1.3cqw;font-size:1.28cqw;font-weight:700;color:#EAF0E6;}
+.nextstep{margin-top:1.8cqw;font-size:1.5cqw;color:var(--moss-lt);}
+/* footer */
+.footer{position:absolute;left:4.6cqw;right:4.6cqw;bottom:1.6cqw;display:flex;justify-content:space-between;font-size:.95cqw;color:var(--slate);}
+.footer .fmid{font-style:italic;}
+@media (max-width:640px){ body{padding:5vw 0;} .slide{width:96vw;border-radius:2cqw;} }
+</style>
+<div class="deck">
+
+<section class="slide dark">
+  <span class="m m1"></span><span class="m m2"></span><span class="m m3"></span><span class="m m4"></span>
+  <div class="brandrow"><span class="badge amber sm"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M272 96c-78.6 0-145.1 51.5-167.7 122.5c33.6-17 71.5-26.5 111.7-26.5l88 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0-72 0s0 0 0 0c-16.6 0-32.7 1.9-48.3 5.4c-25.9 5.9-49.9 16.4-71.4 30.7c0 0 0 0 0 0C38.3 298.8 0 364.9 0 440l0 16c0 13.3 10.7 24 24 24s24-10.7 24-24l0-16c0-48.7 20.7-92.5 53.8-123.2C121.6 392.3 190.3 448 272 448l1 0c132.1-.7 239-130.9 239-291.4c0-42.6-7.5-83.1-21.1-119.6c-2.6-6.9-12.7-6.6-16.2-.1C455.9 72.1 418.7 96 376 96L272 96z"></path></svg></span></span><span class="brandtxt">STRATEGIC SOURCING &nbsp;·&nbsp; ENTERPRISE PRODUCE</span></div>
+  <div class="titlewrap">
+    <div class="kicker">ENTERPRISE PRODUCE SOURCING CONCEPT</div>
+    <h1 class="hero">Strategic Grower<br>Partnership Model</h1>
+    <p class="lede">Testing whether multi-year, cost-transparent grower partnerships beat repeated short-term bidding for selected produce categories.</p>
+    <div class="pill"><b>Discussion concept for a future sourcing cycle.</b> <span class="muted2">Not proposed for the current RFP.</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">THE PROPOSITION</div>
+  <h2 class="title">One question, tested deliberately in produce</h2>
+  <p class="statement">Test whether extending Kroger's direct sourcing into <b class="fg">multi-year, cost-transparent grower partnerships</b> produces lower structural cost, stronger supplier economics, and more reliable capacity than repeated short-term bidding for selected produce categories.</p>
+  <div class="pillars">
+    <div class="card pill-card"><div class="ph"><span class="badge forest"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M384 352c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0c17.7 0 32-14.3 32-32l0-160c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 82.7L342.6 137.4c-12.5-12.5-32.8-12.5-45.3 0L192 242.7 54.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0L320 205.3 466.7 352 384 352z"></path></svg></span></span><h3>Lower structural cost</h3></div><p>Attack the cost base beneath the price — not just the finished price.</p></div><div class="card pill-card"><div class="ph"><span class="badge forest"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M312 24l0 10.5c6.4 1.2 12.6 2.7 18.2 4.2c12.8 3.4 20.4 16.6 17 29.4s-16.6 20.4-29.4 17c-10.9-2.9-21.1-4.9-30.2-5c-7.3-.1-14.7 1.7-19.4 4.4c-2.1 1.3-3.1 2.4-3.5 3c-.3 .5-.7 1.2-.7 2.8c0 .3 0 .5 0 .6c.2 .2 .9 1.2 3.3 2.6c5.8 3.5 14.4 6.2 27.4 10.1l.9 .3s0 0 0 0c11.1 3.3 25.9 7.8 37.9 15.3c13.7 8.6 26.1 22.9 26.4 44.9c.3 22.5-11.4 38.9-26.7 48.5c-6.7 4.1-13.9 7-21.3 8.8l0 10.6c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-11.4c-9.5-2.3-18.2-5.3-25.6-7.8c-2.1-.7-4.1-1.4-6-2c-12.6-4.2-19.4-17.8-15.2-30.4s17.8-19.4 30.4-15.2c2.6 .9 5 1.7 7.3 2.5c13.6 4.6 23.4 7.9 33.9 8.3c8 .3 15.1-1.6 19.2-4.1c1.9-1.2 2.8-2.2 3.2-2.9c.4-.6 .9-1.8 .8-4.1l0-.2c0-1 0-2.1-4-4.6c-5.7-3.6-14.3-6.4-27.1-10.3l-1.9-.6c-10.8-3.2-25-7.5-36.4-14.4c-13.5-8.1-26.5-22-26.6-44.1c-.1-22.9 12.9-38.6 27.7-47.4c6.4-3.8 13.3-6.4 20.2-8.2L264 24c0-13.3 10.7-24 24-24s24 10.7 24 24zM568.2 336.3c13.1 17.8 9.3 42.8-8.5 55.9L433.1 485.5c-23.4 17.2-51.6 26.5-80.7 26.5L192 512 32 512c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l36.8 0 44.9-36c22.7-18.2 50.9-28 80-28l78.3 0 16 0 64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l120.6 0 119.7-88.2c17.8-13.1 42.8-9.3 55.9 8.5zM193.6 384c0 0 0 0 0 0l-.9 0c.3 0 .6 0 .9 0z"></path></svg></span></span><h3>Stronger supplier economics</h3></div><p>A defined, protected return that lets growers plan and invest.</p></div><div class="card pill-card"><div class="ph"><span class="badge forest"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M248 0L208 0c-26.5 0-48 21.5-48 48l0 112c0 35.3 28.7 64 64 64l128 0c35.3 0 64-28.7 64-64l0-112c0-26.5-21.5-48-48-48L328 0l0 80c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-80zM64 256c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l160 0c35.3 0 64-28.7 64-64l0-128c0-35.3-28.7-64-64-64l-40 0 0 80c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-80-40 0zM352 512l160 0c35.3 0 64-28.7 64-64l0-128c0-35.3-28.7-64-64-64l-40 0 0 80c0 8.8-7.2 16-16 16l-48 0c-8.8 0-16-7.2-16-16l0-80-40 0c-15 0-28.8 5.1-39.7 13.8c4.9 10.4 7.7 22 7.7 34.2l0 160c0 12.2-2.8 23.8-7.7 34.2C323.2 506.9 337 512 352 512z"></path></svg></span></span><h3>More reliable capacity</h3></div><p>Committed, qualified supply reserved before the season.</p></div>
+  </div>
+  <div class="note amber-note"><b class="am">Why produce first — deliberately.</b> Grower cost of production fits a cost-plus structure in a way branded and packaged categories — which will not open their books — do not. Produce is both the proving ground and the primary prize.</div>
+  <div class="footer"><span>Strategic Grower Partnership Model</span><span class="fmid">Discussion concept — not for the current RFP</span><span>2 / 13</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">WHY A DIFFERENT MODEL</div>
+  <h2 class="title">Bidding tests price. It doesn't reduce cost.</h2>
+  <div class="two">
+    <div class="card">
+      <div class="tag">TODAY</div>
+      <h3 class="ch">Repeated short-term bidding</h3>
+      <p>Effective at testing market price — but it makes Kroger and suppliers <b>price uncertainty every cycle.</b> Risk premiums for weather, market and volume get re-purchased again and again.</p>
+    </div>
+    <div class="card forest">
+      <div class="tag am">THE SHIFT</div>
+      <h3 class="ch light">Move part of the relationship upstream</h3>
+      <p class="lighttxt">Contract production economics · use Kroger scale to cut the supplier's cost base · build qualified capacity <b class="moss">before the season.</b></p>
+    </div>
+  </div>
+  <div class="note amber-note wide">
+    <span class="badge amber"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M512 32c0 113.6-84.6 207.5-194.2 222c-7.1-53.4-30.6-101.6-65.3-139.3C290.8 46.3 364 0 448 0l32 0c17.7 0 32 14.3 32 32zM0 96C0 78.3 14.3 64 32 64l32 0c123.7 0 224 100.3 224 224l0 32 0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160C100.3 320 0 219.7 0 96z"></path></svg></span></span>
+    <div><b class="fg">It extends direct sourcing — it does not replace it.</b><br><span class="sub">Here, direct sourcing means direct partnerships with domestic, local and regional growers where Kroger can influence cost, capacity, quality and continuity — not only direct imports. Direct imports and domestic grower partnerships are complementary applications of the same strategy.</span></div>
+  </div>
+  <div class="footer"><span>Strategic Grower Partnership Model</span><span class="fmid">Discussion concept — not for the current RFP</span><span>3 / 13</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">COMMERCIAL ARCHITECTURE</div>
+  <h2 class="title">The pricing formula</h2>
+  <div class="equation">
+    <span class="eq-term fg">Kroger Price</span>
+    <span class="eq-op">=</span>
+    <span class="eq-chip moss-chip">Validated Allowable Cost</span>
+    <span class="eq-op am">+</span>
+    <span class="eq-chip amber-chip">Fixed-Dollar Supplier Return</span>
+  </div>
+  <div class="two archi">
+    <div class="card">
+      <div class="ph"><span class="badge moss"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M288 80c-65.2 0-118.8 29.6-159.9 67.7C89.6 183.5 63 226 49.4 256c13.6 30 40.2 72.5 78.6 108.3C169.2 402.4 222.8 432 288 432s118.8-29.6 159.9-67.7C486.4 328.5 513 286 526.6 256c-13.6-30-40.2-72.5-78.6-108.3C406.8 109.6 353.2 80 288 80zM95.4 112.6C142.5 68.8 207.2 32 288 32s145.5 36.8 192.6 80.6c46.8 43.5 78.1 95.4 93 131.1c3.3 7.9 3.3 16.7 0 24.6c-14.9 35.7-46.2 87.7-93 131.1C433.5 443.2 368.8 480 288 480s-145.5-36.8-192.6-80.6C48.6 356 17.3 304 2.5 268.3c-3.3-7.9-3.3-16.7 0-24.6C17.3 208 48.6 156 95.4 112.6zM288 336c44.2 0 80-35.8 80-80s-35.8-80-80-80c-.7 0-1.3 0-2 0c1.3 5.1 2 10.5 2 16c0 35.3-28.7 64-64 64c-5.5 0-10.9-.7-16-2c0 .7 0 1.3 0 2c0 44.2 35.8 80 80 80zm0-208a128 128 0 1 1 0 256 128 128 0 1 1 0-256z"></path></svg></span></span><h3>Validated Allowable Cost</h3></div>
+      <ul class="tick moss-tick">
+        <li>Production, labor, packing, packaging, freight, insurance and other agreed inputs.</li>
+        <li>Validated per case against an agreed expected yield, set annually — a short crop does not raise the per-case cost.</li>
+        <li>Moves both directions. Legitimate increases recover; legitimate decreases reduce Kroger's cost.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ph"><span class="badge amber"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M312 24l0 10.5c6.4 1.2 12.6 2.7 18.2 4.2c12.8 3.4 20.4 16.6 17 29.4s-16.6 20.4-29.4 17c-10.9-2.9-21.1-4.9-30.2-5c-7.3-.1-14.7 1.7-19.4 4.4c-2.1 1.3-3.1 2.4-3.5 3c-.3 .5-.7 1.2-.7 2.8c0 .3 0 .5 0 .6c.2 .2 .9 1.2 3.3 2.6c5.8 3.5 14.4 6.2 27.4 10.1l.9 .3s0 0 0 0c11.1 3.3 25.9 7.8 37.9 15.3c13.7 8.6 26.1 22.9 26.4 44.9c.3 22.5-11.4 38.9-26.7 48.5c-6.7 4.1-13.9 7-21.3 8.8l0 10.6c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-11.4c-9.5-2.3-18.2-5.3-25.6-7.8c-2.1-.7-4.1-1.4-6-2c-12.6-4.2-19.4-17.8-15.2-30.4s17.8-19.4 30.4-15.2c2.6 .9 5 1.7 7.3 2.5c13.6 4.6 23.4 7.9 33.9 8.3c8 .3 15.1-1.6 19.2-4.1c1.9-1.2 2.8-2.2 3.2-2.9c.4-.6 .9-1.8 .8-4.1l0-.2c0-1 0-2.1-4-4.6c-5.7-3.6-14.3-6.4-27.1-10.3l-1.9-.6c-10.8-3.2-25-7.5-36.4-14.4c-13.5-8.1-26.5-22-26.6-44.1c-.1-22.9 12.9-38.6 27.7-47.4c6.4-3.8 13.3-6.4 20.2-8.2L264 24c0-13.3 10.7-24 24-24s24 10.7 24 24zM568.2 336.3c13.1 17.8 9.3 42.8-8.5 55.9L433.1 485.5c-23.4 17.2-51.6 26.5-80.7 26.5L192 512 32 512c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l36.8 0 44.9-36c22.7-18.2 50.9-28 80-28l78.3 0 16 0 64 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-64 0-16 0c-8.8 0-16 7.2-16 16s7.2 16 16 16l120.6 0 119.7-88.2c17.8-13.1 42.8-9.3 55.9 8.5zM193.6 384c0 0 0 0 0 0l-.9 0c.3 0 .6 0 .9 0z"></path></svg></span></span><h3>Fixed-Dollar Supplier Return</h3></div>
+      <ul class="tick amber-tick">
+        <li>Negotiated separately from cost — held for the term, with a predetermined annual adjustment.</li>
+        <li>A fixed dollar per case, not a percent of cost — a percentage would raise supplier earnings when cost rises.</li>
+        <li>The grower owns yield and pack-out on committed volume, delivered in graded cases to spec.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="baseline"><b class="am">Cost transparency, separated from return.</b> Kroger can see what it pays for production economics versus supplier return — and spot movement alone never resets contracted economics.</div>
+  <div class="footer"><span>Strategic Grower Partnership Model</span><span class="fmid">Discussion concept — not for the current RFP</span><span>4 / 13</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">HOW THE ECONOMICS WORK</div>
+  <h2 class="title">Four mechanics do the work</h2>
+  <div class="mech">
+    <div class="card mech-card"><div class="ph"><span class="badge forest"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg"><path d="M256 64l128 0 0 64-128 0 0-64zM240 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l48 0 0 32L32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0 0 32-48 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l160 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48l-48 0 0-32 256 0 0 32-48 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l160 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48l-48 0 0-32 96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-256 0 0-32 48 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48L240 0zM96 448l0-64 128 0 0 64L96 448zm320-64l128 0 0 64-128 0 0-64z"></path></svg></span></span><h3>Directed sourcing</h3></div><p>Kroger scale attacks the input costs beneath the return. Supplier-originated savings are shared, then flow to the base — packaging is the clearest first use case.</p></div><div class="card mech-card"><div class="ph"><span class="badge amber"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M470.7 9.4c3 3.1 5.3 6.6 6.9 10.3s2.4 7.8 2.4 12.2c0 0 0 .1 0 .1c0 0 0 0 0 0l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-18.7L310.6 214.6c-11.8 11.8-30.8 12.6-43.5 1.7L176 138.1 84.8 216.3c-13.4 11.5-33.6 9.9-45.1-3.5s-9.9-33.6 3.5-45.1l112-96c12-10.3 29.7-10.3 41.7 0l89.5 76.7L370.7 64 352 64c-17.7 0-32-14.3-32-32s14.3-32 32-32l96 0s0 0 0 0c8.8 0 16.8 3.6 22.6 9.3l.1 .1zM0 304c0-26.5 21.5-48 48-48l416 0c26.5 0 48 21.5 48 48l0 160c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 304zM48 416l0 48 48 0c0-26.5-21.5-48-48-48zM96 304l-48 0 0 48c26.5 0 48-21.5 48-48zM464 416c-26.5 0-48 21.5-48 48l48 0 0-48zM416 304c0 26.5 21.5 48 48 48l0-48-48 0zm-96 80a64 64 0 1 0 -128 0 64 64 0 1 0 128 0z"></path></svg></span></span><h3>Supplier-originated savings share</h3></div><p>A disclosed structural saving earns the grower 50% in year 1, 25% in years 2–3, then 0 — each saving on its own schedule, so the incentive to keep finding savings persists.</p></div><div class="card mech-card"><div class="ph"><span class="badge forest"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M438.6 150.6c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.7 96 32 96C14.3 96 0 110.3 0 128s14.3 32 32 32l306.7 0-41.4 41.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96zm-333.3 352c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 416 416 416c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0 41.4-41.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96z"></path></svg></span></span><h3>Spot runs both ways</h3></div><p>In a short year Kroger buys spot to cover any shortfall; in a long year the grower sells excess. Committed volume stays reserved at contracted economics either way.</p></div><div class="card mech-card"><div class="ph"><span class="badge amber"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg"><path d="M384 32l128 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L398.4 96c-5.2 25.8-22.9 47.1-46.4 57.3L352 448l160 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-192 0-192 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l160 0 0-294.7c-23.5-10.3-41.2-31.6-46.4-57.3L128 96c-17.7 0-32-14.3-32-32s14.3-32 32-32l128 0c14.6-19.4 37.8-32 64-32s49.4 12.6 64 32zm55.6 288l144.9 0L512 195.8 439.6 320zM512 416c-62.9 0-115.2-34-126-78.9c-2.6-11 1-22.3 6.7-32.1l95.2-163.2c5-8.6 14.2-13.8 24.1-13.8s19.1 5.3 24.1 13.8l95.2 163.2c5.7 9.8 9.3 21.1 6.7 32.1C627.2 382 574.9 416 512 416zM126.8 195.8L54.4 320l144.9 0L126.8 195.8zM.9 337.1c-2.6-11 1-22.3 6.7-32.1l95.2-163.2c5-8.6 14.2-13.8 24.1-13.8s19.1 5.3 24.1 13.8l95.2 163.2c5.7 9.8 9.3 21.1 6.7 32.1C242 382 189.7 416 126.8 416S11.7 382 .9 337.1z"></path></svg></span></span><h3>Symmetry, in both directions</h3></div><p>Validated cost increases flow through; validated decreases flow back. Neither side applies the mechanism only when it's favorable.</p></div>
+  </div>
+  <div class="footer"><span>Strategic Grower Partnership Model</span><span class="fmid">Discussion concept — not for the current RFP</span><span>5 / 13</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">VALUE EXCHANGE</div>
+  <h2 class="title">What each side gets</h2>
+  <div class="two value">
+    <div class="card">
+      <div class="ph big"><span class="badge forest"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M547.6 103.8L490.3 13.1C485.2 5 476.1 0 466.4 0L109.6 0C99.9 0 90.8 5 85.7 13.1L28.3 103.8c-29.6 46.8-3.4 111.9 51.9 119.4c4 .5 8.1 .8 12.1 .8c26.1 0 49.3-11.4 65.2-29c15.9 17.6 39.1 29 65.2 29c26.1 0 49.3-11.4 65.2-29c15.9 17.6 39.1 29 65.2 29c26.2 0 49.3-11.4 65.2-29c16 17.6 39.1 29 65.2 29c4.1 0 8.1-.3 12.1-.8c55.5-7.4 81.8-72.5 52.1-119.4zM499.7 254.9c0 0 0 0-.1 0c-5.3 .7-10.7 1.1-16.2 1.1c-12.4 0-24.3-1.9-35.4-5.3L448 384l-320 0 0-133.4c-11.2 3.5-23.2 5.4-35.6 5.4c-5.5 0-11-.4-16.3-1.1l-.1 0c-4.1-.6-8.1-1.3-12-2.3L64 384l0 64c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-64 0-131.4c-4 1-8 1.8-12.3 2.3z"></path></svg></span></span><h3 class="serif">Kroger</h3></div>
+      <ul class="diam"><li>Cost transparency</li><li>Lower structural input cost</li><li>Committed production capacity</li><li>Reduced embedded risk premiums</li><li>New qualified regional capacity</li><li>Long-term optionality</li></ul>
+    </div>
+    <div class="card forest">
+      <div class="ph big"><span class="badge amber"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg"><path d="M96 64c0-35.3 28.7-64 64-64L266.3 0c26.2 0 49.7 15.9 59.4 40.2L373.7 160 480 160l0-33.8c0-24.8 5.8-49.3 16.9-71.6l2.5-5c7.9-15.8 27.1-22.2 42.9-14.3s22.2 27.1 14.3 42.9l-2.5 5c-6.7 13.3-10.1 28-10.1 42.9l0 33.8 56 0c22.1 0 40 17.9 40 40l0 45.4c0 16.5-8.5 31.9-22.6 40.7l-43.3 27.1c-14.2-5.9-29.8-9.2-46.1-9.2c-39.3 0-74.1 18.9-96 48l-80 0c0 17.7-14.3 32-32 32l-8.2 0c-1.7 4.8-3.7 9.5-5.8 14.1l5.8 5.8c12.5 12.5 12.5 32.8 0 45.3l-22.6 22.6c-12.5 12.5-32.8 12.5-45.3 0l-5.8-5.8c-4.6 2.2-9.3 4.1-14.1 5.8l0 8.2c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32l0-8.2c-4.8-1.7-9.5-3.7-14.1-5.8l-5.8 5.8c-12.5 12.5-32.8 12.5-45.3 0L40.2 449.1c-12.5-12.5-12.5-32.8 0-45.3l5.8-5.8c-2.2-4.6-4.1-9.3-5.8-14.1L32 384c-17.7 0-32-14.3-32-32l0-32c0-17.7 14.3-32 32-32l8.2 0c1.7-4.8 3.7-9.5 5.8-14.1l-5.8-5.8c-12.5-12.5-12.5-32.8 0-45.3l22.6-22.6c9-9 21.9-11.5 33.1-7.6l0-.6 0-32 0-96zm170.3 0L160 64l0 96 32 0 112.7 0L266.3 64zM176 256a80 80 0 1 0 0 160 80 80 0 1 0 0-160zM528 448a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm0 64c-48.6 0-88-39.4-88-88c0-29.8 14.8-56.1 37.4-72c14.3-10.1 31.8-16 50.6-16c2.7 0 5.3 .1 7.9 .3c44.9 4 80.1 41.7 80.1 87.7c0 48.6-39.4 88-88 88z"></path></svg></span></span><h3 class="serif light">Supplier</h3></div>
+      <ul class="diam light-diam"><li>Predictable multi-year demand</li><li>Defined, indexed return</li><li>Legitimate cost recovery</li><li>Reduced market exposure</li><li>Access to Kroger scale</li><li>A credible path to scale</li></ul>
+    </div>
+  </div>
+  <div class="footer"><span>Strategic Grower Partnership Model</span><span class="fmid">Discussion concept — not for the current RFP</span><span>6 / 13</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">SUPPLIER DEVELOPMENT</div>
+  <h2 class="title">Development is a sourcing lever, not a mission</h2>
+  <div class="chain">
+    <div class="step moss">Capable grower</div><span class="arrow">›</span><div class="step amber">Kroger commitment</div><span class="arrow">›</span><div class="step moss">Financeable infrastructure</div><span class="arrow">›</span><div class="step moss">Qualified capacity</div><span class="arrow">›</span><div class="step forest">Competitive supply</div>
+  </div>
+  <p class="devtext">Use predictable Kroger demand to remove the capital barriers that stop otherwise-capable growers from serving Kroger directly. Multi-year offtake supports third-party financing; approved supplier-development funding or shared, cooperative facilities help where one grower can't fill a packing line alone.</p>
+  <div class="two dev">
+    <div class="card">
+      <div class="ph"><span class="badge moss"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160l0 8c0 13.3 10.7 24 24 24l400 0c13.3 0 24-10.7 24-24l0-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224l-64 0 0 196.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512l448 0c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1L448 224l-64 0 0 192-40 0 0-192-64 0 0 192-48 0 0-192-64 0 0 192-40 0 0-192zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"></path></svg></span></span><h3>Proven upstream, without owning farms</h3></div>
+      <p>Walmart's grower development and established processor-grower contracting (e.g. potatoes) show buyers working upstream on capacity and capability while the grower stays independent.</p>
+    </div>
+    <div class="card amber-block">
+      <div class="tag am">BOUNDARY PRINCIPLE</div>
+      <p class="principle">Develop the supplier.<br>Do not become the supplier.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Strategic Grower Partnership Model</span><span class="fmid">Discussion concept — not for the current RFP</span><span>7 / 13</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">CHANGING THE CONVERSATION</div>
+  <h2 class="title">The negotiation changes</h2>
+  <div class="convhead"><span class="lh">TRADITIONAL BID</span><span class="rh">STRATEGIC PARTNERSHIP</span></div>
+  <div class="conv">
+    <div class="convrow"><div class="lbox">What is your price?</div><span class="carrow">→</span><div class="rbox">What does it sustainably cost to serve Kroger?</div></div><div class="convrow"><div class="lbox">How much will you reduce?</div><span class="carrow">→</span><div class="rbox">What cost drivers can we remove together?</div></div><div class="convrow"><div class="lbox">What risk premium is embedded?</div><span class="carrow">→</span><div class="rbox">Which risks does each party contractually own?</div></div><div class="convrow"><div class="lbox">Rebid after cost movement</div><span class="carrow">→</span><div class="rbox">Apply the agreed cost-adjustment mechanism</div></div><div class="convrow"><div class="lbox">Compete within today's qualified base</div><span class="carrow">→</span><div class="rbox">Develop new qualified capacity where economics justify it</div></div>
+  </div>
+  <div class="footer"><span>Strategic Grower Partnership Model</span><span class="fmid">Discussion concept — not for the current RFP</span><span>8 / 13</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">EXTERNAL EVIDENCE</div>
+  <h2 class="title">Every mechanism already runs at scale</h2>
+  <p class="statement sm2">No public company runs the exact end-to-end model — <b class="fg">but nearly every critical mechanism already operates at scale in food sourcing.</b></p>
+  <div class="mech evgrid">
+    <div class="card ev-card"><div class="evhead"><span class="badge forest"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M512 32c0 113.6-84.6 207.5-194.2 222c-7.1-53.4-30.6-101.6-65.3-139.3C290.8 46.3 364 0 448 0l32 0c17.7 0 32 14.3 32 32zM0 96C0 78.3 14.3 64 32 64l32 0c123.7 0 224 100.3 224 224l0 32 0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160C100.3 320 0 219.7 0 96z"></path></svg></span></span><div><h3 class="serif">McCain</h3><div class="evstat">3,400+ farmers · 6.7M+ tons/yr</div></div></div><p>UK cost-of-production indexation since 2007; financing partnerships (FCC, Rabobank, Crédit Agricole, NatWest).</p></div><div class="card ev-card"><div class="evhead"><span class="badge forest"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M0 24C0 10.7 10.7 0 24 0L69.5 0c22 0 41.5 12.8 50.6 32l411 0c26.3 0 45.5 25 38.6 50.4l-41 152.3c-8.5 31.4-37 53.3-69.5 53.3l-288.5 0 5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5L488 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-288.3 0c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5L24 48C10.7 48 0 37.3 0 24zM128 464a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm336-48a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"></path></svg></span></span><div><h3 class="serif">Tesco</h3><div class="evstat">Cost-of-production+ since 2007</div></div></div><p>~£300M premium paid through cycles; long-term produce & potato contracts with pre-planting economics.</p></div><div class="card ev-card"><div class="evhead"><span class="badge forest"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M547.6 103.8L490.3 13.1C485.2 5 476.1 0 466.4 0L109.6 0C99.9 0 90.8 5 85.7 13.1L28.3 103.8c-29.6 46.8-3.4 111.9 51.9 119.4c4 .5 8.1 .8 12.1 .8c26.1 0 49.3-11.4 65.2-29c15.9 17.6 39.1 29 65.2 29c26.1 0 49.3-11.4 65.2-29c15.9 17.6 39.1 29 65.2 29c26.2 0 49.3-11.4 65.2-29c16 17.6 39.1 29 65.2 29c4.1 0 8.1-.3 12.1-.8c55.5-7.4 81.8-72.5 52.1-119.4zM499.7 254.9c0 0 0 0-.1 0c-5.3 .7-10.7 1.1-16.2 1.1c-12.4 0-24.3-1.9-35.4-5.3L448 384l-320 0 0-133.4c-11.2 3.5-23.2 5.4-35.6 5.4c-5.5 0-11-.4-16.3-1.1l-.1 0c-4.1-.6-8.1-1.3-12-2.3L64 384l0 64c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-64 0-131.4c-4 1-8 1.8-12.3 2.3z"></path></svg></span></span><div><h3 class="serif">Walmart</h3><div class="evstat">$180M purchased in 2023</div></div></div><p>Tierra Fértil direct-farm program sourcing from 1,100+ small & medium suppliers — development, not just importing.</p></div><div class="card ev-card"><div class="evhead"><span class="badge forest"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160l0 8c0 13.3 10.7 24 24 24l400 0c13.3 0 24-10.7 24-24l0-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224l-64 0 0 196.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512l448 0c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1L448 224l-64 0 0 192-40 0 0-192-64 0 0 192-48 0 0-192-64 0 0 192-40 0 0-192zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"></path></svg></span></span><div><h3 class="serif">USDA ERS</h3><div class="evstat">Independent evidence</div></div></div><p>Contracting reduces producer risk, ensures market access, and supports specialized capital investment.</p></div>
+  </div>
+  <div class="footer"><span>Strategic Grower Partnership Model</span><span class="fmid">Discussion concept — not for the current RFP</span><span>9 / 13</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">PROVEN VS. TESTED</div>
+  <h2 class="title">A synthesis of proven parts</h2>
+  <div class="two proven">
+    <div class="card">
+      <div class="ph"><span class="badge moss"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"></path></svg></span></span><h3>Strong external precedent</h3></div>
+      <ul class="tick moss-tick check"><li>Long-term committed supply</li><li>Cost-of-production economics</li><li>Direct grower development</li><li>Supplier financing / capital support</li><li>Continuous operating improvement</li></ul>
+    </div>
+    <div class="card amber-block">
+      <div class="ph"><span class="badge amber"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M288 0L160 0 128 0C110.3 0 96 14.3 96 32s14.3 32 32 32l0 132.8c0 11.8-3.3 23.5-9.5 33.5L10.3 406.2C3.6 417.2 0 429.7 0 442.6C0 480.9 31.1 512 69.4 512l309.2 0c38.3 0 69.4-31.1 69.4-69.4c0-12.8-3.6-25.4-10.3-36.4L329.5 230.4c-6.2-10.1-9.5-21.7-9.5-33.5L320 64c17.7 0 32-14.3 32-32s-14.3-32-32-32L288 0zM192 196.8L192 64l64 0 0 132.8c0 23.7 6.6 46.9 19 67.1L309.5 320l-171 0L173 263.9c12.4-20.2 19-43.4 19-67.1z"></path></svg></span></span><h3>Distinct design — the pilot tests</h3></div>
+      <ul class="tick amber-tick ring"><li>Open-book cost + fixed-dollar return</li><li>Kroger-scale directed sourcing of inputs</li><li>Continuous competitive renewal of developed suppliers</li><li>Merchandising use of stable contracted economics</li></ul>
+    </div>
+  </div>
+  <div class="takeaway"><b class="am">Position it as a synthesis:</b> proven mechanisms, combined for the first time — whose joint economics a controlled Kroger pilot will test.</div>
+  <div class="footer"><span>Strategic Grower Partnership Model</span><span class="fmid">Discussion concept — not for the current RFP</span><span>10 / 13</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">GOVERNANCE</div>
+  <h2 class="title">Eight governing principles</h2>
+  <div class="govgrid">
+    <div class="card gov-card"><span class="num">1</span><div><h3>Transparent economics</h3><p>Enough cost visibility to validate the base; the return stays protected.</p></div></div><div class="card gov-card"><span class="num">2</span><div><h3>Symmetry</h3><p>Works both ways — increases and decreases flow through alike.</p></div></div><div class="card gov-card"><span class="num">3</span><div><h3>Defined risk ownership</h3><p>No risk recovered twice, through both base cost and adjustment.</p></div></div><div class="card gov-card"><span class="num">4</span><div><h3>Reciprocal commitment</h3><p>Committed volume for committed capacity; spot alone doesn't reopen it.</p></div></div><div class="card gov-card"><span class="num">5</span><div><h3>Protected return, accountable performance</h3><p>Return protected, subject to service, quality & food-safety terms.</p></div></div><div class="card gov-card"><span class="num">6</span><div><h3>Continuous improvement</h3><p>Structural savings cut the base without cutting the return.</p></div></div><div class="card gov-card"><span class="num">7</span><div><h3>Verification & audit rights</h3><p>Collaboration doesn't replace controls; audit rights remain.</p></div></div><div class="card gov-card"><span class="num">8</span><div><h3>Competitive renewal</h3><p>No permanent entitlement to volume; reassessed at intervals.</p></div></div>
+  </div>
+  <div class="govnote"><b class="am">No circumvention.</b> Detailed accounting, controls, remedies and audit procedures are defined by Legal, Finance, Accounting, Quality &amp; Ethics before any pilot.</div>
+  <div class="footer"><span>Strategic Grower Partnership Model</span><span class="fmid">Discussion concept — not for the current RFP</span><span>11 / 13</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">THE PILOT</div>
+  <h2 class="title">Test it in a future cycle — not this RFP</h2>
+  <div class="pilotwrap">
+    <div class="phases">
+      <div class="phase"><span class="num ">1</span><span class="pname">Feasibility</span><span class="parrow">→</span><span class="pout">Pilot candidate set</span></div><div class="phase"><span class="num ">2</span><span class="pname">Cost model</span><span class="parrow">→</span><span class="pout">Standard cost architecture</span></div><div class="phase"><span class="num ">3</span><span class="pname">Directed sourcing</span><span class="parrow">→</span><span class="pout">Quantified cost opportunities</span></div><div class="phase"><span class="num ">4</span><span class="pname">Commercial design</span><span class="parrow">→</span><span class="pout">Draft multi-year model</span></div><div class="phase"><span class="num ">5</span><span class="pname">Scenario test</span><span class="parrow">→</span><span class="pout">Savings, risk & capacity comparison</span></div><div class="phase"><span class="num amber-num">6</span><span class="pname">Pilot decision</span><span class="parrow">→</span><span class="pout">Go / no-go recommendation</span></div>
+      <div class="startnote"><b class="fg">Start with willing growers —</b> particularly those already asking for cost transparency or longer-term economics.</div>
+    </div>
+    <div class="card forest measures">
+      <div class="ph"><span class="badge amber"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M448 256A192 192 0 1 0 64 256a192 192 0 1 0 384 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160zm0-224a144 144 0 1 1 0 288 144 144 0 1 1 0-288zM224 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"></path></svg></span></span><h3 class="light">Measures of success</h3></div>
+      <ul class="sq"><li>Total landed cost vs. bid-based sourcing</li><li>Reduction in identifiable risk premiums</li><li>Directed-sourcing savings captured in the base</li><li>New qualified capacity created</li><li>Supplier retention & willingness to commit</li><li>Fewer, shorter repricing negotiations</li></ul>
+    </div>
+  </div>
+  <div class="footer"><span>Strategic Grower Partnership Model</span><span class="fmid">Discussion concept — not for the current RFP</span><span>12 / 13</span></div>
+</section>
+
+<section class="slide dark closing">
+  <span class="m m1"></span><span class="m m2"></span><span class="m m3"></span><span class="m m4"></span>
+  <div class="brandrow"><span class="badge amber sm"><span class="ic"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M272 96c-78.6 0-145.1 51.5-167.7 122.5c33.6-17 71.5-26.5 111.7-26.5l88 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-16 0-72 0s0 0 0 0c-16.6 0-32.7 1.9-48.3 5.4c-25.9 5.9-49.9 16.4-71.4 30.7c0 0 0 0 0 0C38.3 298.8 0 364.9 0 440l0 16c0 13.3 10.7 24 24 24s24-10.7 24-24l0-16c0-48.7 20.7-92.5 53.8-123.2C121.6 392.3 190.3 448 272 448l1 0c132.1-.7 239-130.9 239-291.4c0-42.6-7.5-83.1-21.1-119.6c-2.6-6.9-12.7-6.6-16.2-.1C455.9 72.1 418.7 96 376 96L272 96z"></path></svg></span></span><span class="brandtxt">THE DECISION FOR LEADERSHIP</span></div>
+  <div class="closewrap">
+    <p class="question">Should Kroger test whether multi-year, cost-transparent grower partnerships and directed sourcing produce <b class="am">lower structural cost, stronger supplier economics, and more reliable capacity</b> than repeated short-term bidding for selected produce categories?</p>
+    <div class="chips">
+      <span class="chip">Do not convert the current RFP</span>
+      <span class="chip">Run a limited pilot in a future cycle</span>
+      <span class="chip">Controls defined by Legal, Finance, Accounting, Quality &amp; Ethics first</span>
+    </div>
+    <p class="nextstep"><i>Next step: a controlled test, on willing growers, in a future sourcing cycle.</i></p>
+  </div>
+</section>
+</div>
